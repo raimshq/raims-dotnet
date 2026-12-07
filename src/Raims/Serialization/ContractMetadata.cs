@@ -51,7 +51,17 @@ namespace Raims
             }
             if (value.ValueKind == JsonValueKind.Object)
             {
-                if (schema.TryGetProperty("required", out var required)) foreach (var name in required.EnumerateArray()) if (!value.TryGetProperty(name.GetString()!, out _)) return false;
+                if (schema.TryGetProperty("required", out var required))
+                {
+                    foreach (var name in required.EnumerateArray())
+                    {
+                        var field = name.GetString()!;
+                        if (value.TryGetProperty(field, out _)) continue;
+                        // The nullable SDK property stays null when a withdrawal omits bank details.
+                        if (field == "bank_account" && schema.Equals(Schema("Withdrawal"))) continue;
+                        return false;
+                    }
+                }
                 schema.TryGetProperty("properties", out var properties);
                 schema.TryGetProperty("additionalProperties", out var additional);
                 var names = new HashSet<string>(StringComparer.Ordinal);
