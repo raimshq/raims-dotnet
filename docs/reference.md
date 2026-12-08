@@ -1192,7 +1192,7 @@ assign `new Optional<T>(null)` to an option whose type `T` allows null.
 
 List withdrawal destinations.
 
-Retrieve verified Pix destinations owned by the company and identify the default before requesting a withdrawal. The query requires authorized access in Production.
+List the Pix keys eligible for your company's CNPJ and find the default destination before requesting a withdrawal. This operation requires authorized access in Production.
 
 - Operation: `ListWithdrawalDestinations`.
 - Return type: `WithdrawalDestinationListResponse`; HTTP `200`.
@@ -1212,7 +1212,7 @@ Options: `ListWithdrawalDestinationsOptions` (query).
 
 Get a withdrawal destination.
 
-Retrieve a Pix destination owned by the company using the ID received in the listing. The response shows the masked key and indicates whether it is the current default. Use a Production API key.
+Retrieve a Pix key eligible for your company's CNPJ using the ID returned by the list operation. The response shows the masked key and indicates whether it is the default destination. Use a Production API key.
 
 - Operation: `GetWithdrawalDestination`.
 - Return type: `WithdrawalDestination`; HTTP `200`.
@@ -1228,7 +1228,7 @@ Path arguments: `id`.
 
 Request a withdrawal.
 
-Request a Pix withdrawal to the company's default key registered in the Dashboard. The requested amount includes the fee. To require the default destination you checked, provide expected_destination_id. Keep the identifier and track the same withdrawal while its result is pending.
+Request a withdrawal to the default Pix key configured in the Dashboard. The key must be a CNPJ and match your company's CNPJ. The requested amount includes the fee. To tie the request to the default destination you verified, send `expected_destination_id`. Keep the withdrawal ID and track the same withdrawal while the result is pending.
 
 - Operation: `CreateWithdrawal`.
 - Return type: `Withdrawal`; HTTP `200`, `202`.

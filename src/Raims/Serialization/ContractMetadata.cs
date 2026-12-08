@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 
 namespace Raims
 {
@@ -22,19 +24,24 @@ namespace Raims
                 using (var parsed = JsonDocument.Parse(stream)) return parsed.RootElement.Clone();
             }
         }
-        internal static bool IsValid(JsonElement value, JsonElement schema, int depth = 0)
+        internal static bool IsValid(JsonElement value, JsonElement schema) => IsValid(value, schema, 0, false);
+
+        private static bool IsValid(JsonElement value, JsonElement schema, int depth, bool compareValues)
         {
             if (depth > 64) return false;
             if (schema.TryGetProperty("$ref", out var reference))
             {
                 var path = reference.GetString()!;
                 if (!path.StartsWith("#/components/schemas/", StringComparison.Ordinal)) return false;
-                return IsValid(value, Schema(path.Substring("#/components/schemas/".Length)), depth + 1);
+                if (!IsValid(value, Schema(path.Substring("#/components/schemas/".Length)), depth + 1, compareValues)) return false;
             }
+            if (schema.TryGetProperty("not", out var exclusion) && IsValid(value, exclusion, depth + 1, true)) return false;
+            if (compareValues && schema.TryGetProperty("const", out var constant) && !JsonElement.DeepEquals(value, constant)) return false;
             if (schema.TryGetProperty("anyOf", out var alternatives))
             {
-                foreach (var alternative in alternatives.EnumerateArray()) if (IsValid(value, alternative, depth + 1)) return true;
-                return false;
+                var compareBranches = compareValues || alternatives.EnumerateArray().Count(branch =>
+                    !branch.TryGetProperty("type", out var branchType) || branchType.ValueKind != JsonValueKind.String || branchType.GetString() != "null") > 1;
+                if (!alternatives.EnumerateArray().Any(branch => IsValid(value, branch, depth + 1, compareBranches))) return false;
             }
             if (schema.TryGetProperty("type", out var type))
             {
@@ -44,6 +51,7 @@ namespace Raims
                 if (!matches) return false;
             }
             if (value.ValueKind == JsonValueKind.Null) return true;
+            if (compareValues && value.ValueKind == JsonValueKind.String && !MatchesString(value.GetString()!, schema)) return false;
             if (value.ValueKind == JsonValueKind.Number && schema.TryGetProperty("type", out var numberType) && (numberType.ValueKind == JsonValueKind.String && numberType.GetString() == "integer" || numberType.ValueKind == JsonValueKind.Array && ContainsString(numberType, "integer")))
             {
                 if (!ExactInteger.TryInt64(value.GetRawText(), out var number)) return false;
@@ -57,8 +65,6 @@ namespace Raims
                     {
                         var field = name.GetString()!;
                         if (value.TryGetProperty(field, out _)) continue;
-                        // The nullable SDK property stays null when a withdrawal omits bank details.
-                        if (field == "bank_account" && schema.Equals(Schema("Withdrawal"))) continue;
                         return false;
                     }
                 }
@@ -68,12 +74,23 @@ namespace Raims
                 foreach (var property in value.EnumerateObject())
                 {
                     if (!names.Add(property.Name)) return false;
-                    if (properties.ValueKind == JsonValueKind.Object && properties.TryGetProperty(property.Name, out var child)) { if (!IsValid(property.Value, child, depth + 1)) return false; }
-                    else if (additional.ValueKind == JsonValueKind.Object && !IsValid(property.Value, additional, depth + 1)) return false;
+                    if (properties.ValueKind == JsonValueKind.Object && properties.TryGetProperty(property.Name, out var child)) { if (!IsValid(property.Value, child, depth + 1, compareValues)) return false; }
+                    else if (additional.ValueKind == JsonValueKind.Object && !IsValid(property.Value, additional, depth + 1, compareValues)) return false;
                 }
             }
-            if (value.ValueKind == JsonValueKind.Array && schema.TryGetProperty("items", out var items)) foreach (var item in value.EnumerateArray()) if (!IsValid(item, items, depth + 1)) return false;
+            if (value.ValueKind == JsonValueKind.Array && schema.TryGetProperty("items", out var items)) foreach (var item in value.EnumerateArray()) if (!IsValid(item, items, depth + 1, compareValues)) return false;
             return true;
+        }
+
+        private static bool MatchesString(string value, JsonElement schema)
+        {
+            if (schema.TryGetProperty("pattern", out var pattern) && !Regex.IsMatch(value, pattern.GetString()!, RegexOptions.CultureInvariant)) return false;
+            if (schema.TryGetProperty("format", out var format) && format.GetString() == "uri")
+            {
+                value = value.Trim();
+                if (!Uri.IsWellFormedUriString(value, UriKind.Absolute)) return false;
+            }
+            return !schema.TryGetProperty("maxLength", out var maximum) || value.Length <= maximum.GetInt32();
         }
         private static bool ContainsString(JsonElement values, string value) { foreach (var item in values.EnumerateArray()) if (item.GetString() == value) return true; return false; }
         private static bool MatchesType(JsonElement value, string type)

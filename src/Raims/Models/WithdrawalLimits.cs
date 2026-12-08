@@ -33,7 +33,7 @@ namespace Raims
         [JsonPropertyName("available_amount_cents")]
         public long AvailableAmountCents { get; internal set; }
 
-        /// <summary>Indica se há destino Pix próprio cadastrado para o saque. No Sandbox, retorna false.</summary>
+        /// <summary>Indica se a chave Pix padrão corresponde ao CNPJ cadastrado da empresa. No Sandbox, retorna false.</summary>
         [JsonInclude]
         [JsonPropertyName("destination_configured")]
         public bool DestinationConfigured { get; internal set; }
