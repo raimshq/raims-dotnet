@@ -12,7 +12,7 @@ namespace Raims
 {
     /// <summary>Listar destinos de saque.</summary>
     /// <remarks>
-    /// <para>Consulte os destinos Pix próprios verificados e identifique o padrão antes de solicitar um saque. A consulta exige acesso autorizado em Produção.</para>
+    /// <para>Consulte as chaves Pix elegíveis para o CNPJ da própria empresa e identifique o destino padrão antes de solicitar um saque. A consulta exige acesso autorizado em Produção.</para>
     /// </remarks>
     public sealed class ListWithdrawalDestinationsOptions : BaseOptions
     {

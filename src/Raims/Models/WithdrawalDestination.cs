@@ -18,7 +18,7 @@ namespace Raims
         [JsonPropertyName("id")]
         public string Id { get; internal set; } = default!;
 
-        /// <summary>Tipo da chave Pix: CNPJ, chave aleatória (EVP), telefone (PHONE) ou e-mail (EMAIL).</summary>
+        /// <summary>Tipo da chave Pix elegível. A consulta retorna CNPJ.</summary>
         [JsonInclude]
         [JsonPropertyName("key_type")]
         public string KeyType { get; internal set; } = default!;

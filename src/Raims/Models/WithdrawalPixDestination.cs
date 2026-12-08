@@ -13,7 +13,7 @@ namespace Raims
     /// <summary>Resposta da API: WithdrawalPixDestination.</summary>
     public sealed class WithdrawalPixDestination : RaimsEntity
     {
-        /// <summary>Tipo da chave usada no saque: CNPJ, EVP (aleatória), PHONE (telefone) ou EMAIL.</summary>
+        /// <summary>Tipo da chave usada no saque. O valor é CNPJ.</summary>
         [JsonInclude]
         [JsonPropertyName("key_type")]
         public string KeyType { get; internal set; } = default!;

@@ -17,14 +17,14 @@ namespace Raims
 
         /// <summary>Solicitar saque</summary>
         /// <remarks>
-        /// <para>Solicite um saque Pix para a chave padrão da própria empresa cadastrada no Dashboard. O valor solicitado inclui a tarifa. Para exigir o destino padrão que você conferiu, informe expected_destination_id. Guarde o identificador e acompanhe o mesmo saque enquanto o resultado estiver pendente.</para>
+        /// <para>Solicite um saque para a chave Pix padrão cadastrada no Dashboard. A chave deve ser do tipo CNPJ e corresponder ao CNPJ da própria empresa. O valor solicitado inclui a tarifa. Para vincular o pedido ao destino padrão que você conferiu, envie expected_destination_id. Guarde o identificador e acompanhe o mesmo saque enquanto o resultado estiver pendente.</para>
         /// </remarks>
         public Withdrawal Create(CreateWithdrawalOptions options, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)
             => CreateAsync(options, requestOptions, cancellationToken).ConfigureAwait(false).GetAwaiter().GetResult();
 
         /// <summary>Solicitar saque</summary>
         /// <remarks>
-        /// <para>Solicite um saque Pix para a chave padrão da própria empresa cadastrada no Dashboard. O valor solicitado inclui a tarifa. Para exigir o destino padrão que você conferiu, informe expected_destination_id. Guarde o identificador e acompanhe o mesmo saque enquanto o resultado estiver pendente.</para>
+        /// <para>Solicite um saque para a chave Pix padrão cadastrada no Dashboard. A chave deve ser do tipo CNPJ e corresponder ao CNPJ da própria empresa. O valor solicitado inclui a tarifa. Para vincular o pedido ao destino padrão que você conferiu, envie expected_destination_id. Guarde o identificador e acompanhe o mesmo saque enquanto o resultado estiver pendente.</para>
         /// </remarks>
         public Task<Withdrawal> CreateAsync(CreateWithdrawalOptions options, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)
             => RequestAsync<Withdrawal>("CreateWithdrawal", null, options, requestOptions, cancellationToken);

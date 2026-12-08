@@ -491,6 +491,91 @@ namespace Raims
             public const string Desc = "desc";
         }
 
+        /// <summary>ListWebhookDeliveriesOptionsEventType</summary>
+        public static class ListWebhookDeliveriesOptionsEventType
+        {
+            /// <summary>Valor da API: charge.created.</summary>
+            public const string ChargeCreated = "charge.created";
+            /// <summary>Valor da API: charge.updated.</summary>
+            public const string ChargeUpdated = "charge.updated";
+            /// <summary>Valor da API: charge.paid.</summary>
+            public const string ChargePaid = "charge.paid";
+            /// <summary>Valor da API: charge.expired.</summary>
+            public const string ChargeExpired = "charge.expired";
+            /// <summary>Valor da API: charge.canceled.</summary>
+            public const string ChargeCanceled = "charge.canceled";
+            /// <summary>Valor da API: charge.failed.</summary>
+            public const string ChargeFailed = "charge.failed";
+            /// <summary>Valor da API: refund.requested.</summary>
+            public const string RefundRequested = "refund.requested";
+            /// <summary>Valor da API: refund.completed.</summary>
+            public const string RefundCompleted = "refund.completed";
+            /// <summary>Valor da API: refund.failed.</summary>
+            public const string RefundFailed = "refund.failed";
+            /// <summary>Valor da API: webhook.test.</summary>
+            public const string WebhookTest = "webhook.test";
+            /// <summary>Valor da API: withdrawal.requested.</summary>
+            public const string WithdrawalRequested = "withdrawal.requested";
+            /// <summary>Valor da API: withdrawal.completed.</summary>
+            public const string WithdrawalCompleted = "withdrawal.completed";
+            /// <summary>Valor da API: withdrawal.failed.</summary>
+            public const string WithdrawalFailed = "withdrawal.failed";
+            /// <summary>Valor da API: dispute.opened.</summary>
+            public const string DisputeOpened = "dispute.opened";
+            /// <summary>Valor da API: dispute.updated.</summary>
+            public const string DisputeUpdated = "dispute.updated";
+            /// <summary>Valor da API: dispute.closed.</summary>
+            public const string DisputeClosed = "dispute.closed";
+            /// <summary>Valor da API: dispute.funds_debited.</summary>
+            public const string DisputeFundsDebited = "dispute.funds_debited";
+            /// <summary>Valor da API: balance.hold.created.</summary>
+            public const string BalanceHoldCreated = "balance.hold.created";
+            /// <summary>Valor da API: balance.hold.released.</summary>
+            public const string BalanceHoldReleased = "balance.hold.released";
+            /// <summary>Valor da API: statement.created.</summary>
+            public const string StatementCreated = "statement.created";
+            /// <summary>Valor da API: ted.received.</summary>
+            public const string TedReceived = "ted.received";
+            /// <summary>Valor da API: pix_refund.received.</summary>
+            public const string PixRefundReceived = "pix_refund.received";
+            /// <summary>Valor da API: boleto.compensated.</summary>
+            public const string BoletoCompensated = "boleto.compensated";
+            /// <summary>Valor da API: payment_link.created.</summary>
+            public const string PaymentLinkCreated = "payment_link.created";
+            /// <summary>Valor da API: payment_link.updated.</summary>
+            public const string PaymentLinkUpdated = "payment_link.updated";
+            /// <summary>Valor da API: refund.accepted.</summary>
+            public const string RefundAccepted = "refund.accepted";
+            /// <summary>Valor da API: account.restored.</summary>
+            public const string AccountRestored = "account.restored";
+            /// <summary>Valor da API: customer.created.</summary>
+            public const string CustomerCreated = "customer.created";
+            /// <summary>Valor da API: customer.updated.</summary>
+            public const string CustomerUpdated = "customer.updated";
+            /// <summary>Valor da API: customer.deleted.</summary>
+            public const string CustomerDeleted = "customer.deleted";
+            /// <summary>Valor da API: withdrawal.accepted.</summary>
+            public const string WithdrawalAccepted = "withdrawal.accepted";
+            /// <summary>Valor da API: charge.fully_refunded.</summary>
+            public const string ChargeFullyRefunded = "charge.fully_refunded";
+            /// <summary>Valor da API: charge.partially_refunded.</summary>
+            public const string ChargePartiallyRefunded = "charge.partially_refunded";
+            /// <summary>Valor da API: withdrawal.destination_changed.</summary>
+            public const string WithdrawalDestinationChanged = "withdrawal.destination_changed";
+            /// <summary>Valor da API: boleto.overpayment_received.</summary>
+            public const string BoletoOverpaymentReceived = "boleto.overpayment_received";
+            /// <summary>Valor da API: refund.reconciliation_required.</summary>
+            public const string RefundReconciliationRequired = "refund.reconciliation_required";
+            /// <summary>Valor da API: boleto.partial_settlement_detected.</summary>
+            public const string BoletoPartialSettlementDetected = "boleto.partial_settlement_detected";
+            /// <summary>Valor da API: withdrawal.automatic_settings_changed.</summary>
+            public const string WithdrawalAutomaticSettingsChanged = "withdrawal.automatic_settings_changed";
+            /// <summary>Valor da API: charge.payment_instructions_available.</summary>
+            public const string ChargePaymentInstructionsAvailable = "charge.payment_instructions_available";
+            /// <summary>Valor da API: charge.payment_instructions_failed.</summary>
+            public const string ChargePaymentInstructionsFailed = "charge.payment_instructions_failed";
+        }
+
         /// <summary>ListWebhookDeliveriesOptionsStatus</summary>
         public static class ListWebhookDeliveriesOptionsStatus
         {
@@ -504,6 +589,91 @@ namespace Raims
             public const string Failed = "failed";
             /// <summary>Valor da API: canceled.</summary>
             public const string Canceled = "canceled";
+        }
+
+        /// <summary>ListWebhookEventsOptionsEventType</summary>
+        public static class ListWebhookEventsOptionsEventType
+        {
+            /// <summary>Valor da API: charge.created.</summary>
+            public const string ChargeCreated = "charge.created";
+            /// <summary>Valor da API: charge.updated.</summary>
+            public const string ChargeUpdated = "charge.updated";
+            /// <summary>Valor da API: charge.paid.</summary>
+            public const string ChargePaid = "charge.paid";
+            /// <summary>Valor da API: charge.expired.</summary>
+            public const string ChargeExpired = "charge.expired";
+            /// <summary>Valor da API: charge.canceled.</summary>
+            public const string ChargeCanceled = "charge.canceled";
+            /// <summary>Valor da API: charge.failed.</summary>
+            public const string ChargeFailed = "charge.failed";
+            /// <summary>Valor da API: refund.requested.</summary>
+            public const string RefundRequested = "refund.requested";
+            /// <summary>Valor da API: refund.completed.</summary>
+            public const string RefundCompleted = "refund.completed";
+            /// <summary>Valor da API: refund.failed.</summary>
+            public const string RefundFailed = "refund.failed";
+            /// <summary>Valor da API: webhook.test.</summary>
+            public const string WebhookTest = "webhook.test";
+            /// <summary>Valor da API: withdrawal.requested.</summary>
+            public const string WithdrawalRequested = "withdrawal.requested";
+            /// <summary>Valor da API: withdrawal.completed.</summary>
+            public const string WithdrawalCompleted = "withdrawal.completed";
+            /// <summary>Valor da API: withdrawal.failed.</summary>
+            public const string WithdrawalFailed = "withdrawal.failed";
+            /// <summary>Valor da API: dispute.opened.</summary>
+            public const string DisputeOpened = "dispute.opened";
+            /// <summary>Valor da API: dispute.updated.</summary>
+            public const string DisputeUpdated = "dispute.updated";
+            /// <summary>Valor da API: dispute.closed.</summary>
+            public const string DisputeClosed = "dispute.closed";
+            /// <summary>Valor da API: dispute.funds_debited.</summary>
+            public const string DisputeFundsDebited = "dispute.funds_debited";
+            /// <summary>Valor da API: balance.hold.created.</summary>
+            public const string BalanceHoldCreated = "balance.hold.created";
+            /// <summary>Valor da API: balance.hold.released.</summary>
+            public const string BalanceHoldReleased = "balance.hold.released";
+            /// <summary>Valor da API: statement.created.</summary>
+            public const string StatementCreated = "statement.created";
+            /// <summary>Valor da API: ted.received.</summary>
+            public const string TedReceived = "ted.received";
+            /// <summary>Valor da API: pix_refund.received.</summary>
+            public const string PixRefundReceived = "pix_refund.received";
+            /// <summary>Valor da API: boleto.compensated.</summary>
+            public const string BoletoCompensated = "boleto.compensated";
+            /// <summary>Valor da API: payment_link.created.</summary>
+            public const string PaymentLinkCreated = "payment_link.created";
+            /// <summary>Valor da API: payment_link.updated.</summary>
+            public const string PaymentLinkUpdated = "payment_link.updated";
+            /// <summary>Valor da API: refund.accepted.</summary>
+            public const string RefundAccepted = "refund.accepted";
+            /// <summary>Valor da API: account.restored.</summary>
+            public const string AccountRestored = "account.restored";
+            /// <summary>Valor da API: customer.created.</summary>
+            public const string CustomerCreated = "customer.created";
+            /// <summary>Valor da API: customer.updated.</summary>
+            public const string CustomerUpdated = "customer.updated";
+            /// <summary>Valor da API: customer.deleted.</summary>
+            public const string CustomerDeleted = "customer.deleted";
+            /// <summary>Valor da API: withdrawal.accepted.</summary>
+            public const string WithdrawalAccepted = "withdrawal.accepted";
+            /// <summary>Valor da API: charge.fully_refunded.</summary>
+            public const string ChargeFullyRefunded = "charge.fully_refunded";
+            /// <summary>Valor da API: charge.partially_refunded.</summary>
+            public const string ChargePartiallyRefunded = "charge.partially_refunded";
+            /// <summary>Valor da API: withdrawal.destination_changed.</summary>
+            public const string WithdrawalDestinationChanged = "withdrawal.destination_changed";
+            /// <summary>Valor da API: boleto.overpayment_received.</summary>
+            public const string BoletoOverpaymentReceived = "boleto.overpayment_received";
+            /// <summary>Valor da API: refund.reconciliation_required.</summary>
+            public const string RefundReconciliationRequired = "refund.reconciliation_required";
+            /// <summary>Valor da API: boleto.partial_settlement_detected.</summary>
+            public const string BoletoPartialSettlementDetected = "boleto.partial_settlement_detected";
+            /// <summary>Valor da API: withdrawal.automatic_settings_changed.</summary>
+            public const string WithdrawalAutomaticSettingsChanged = "withdrawal.automatic_settings_changed";
+            /// <summary>Valor da API: charge.payment_instructions_available.</summary>
+            public const string ChargePaymentInstructionsAvailable = "charge.payment_instructions_available";
+            /// <summary>Valor da API: charge.payment_instructions_failed.</summary>
+            public const string ChargePaymentInstructionsFailed = "charge.payment_instructions_failed";
         }
 
         /// <summary>ListWithdrawalsOptionsSortOrder</summary>
@@ -652,6 +822,89 @@ namespace Raims
             public const int Liberacao = 10;
         }
 
+        /// <summary>UpdateWebhookOptionsEventsItem</summary>
+        public static class UpdateWebhookOptionsEventsItem
+        {
+            /// <summary>Valor da API: charge.created.</summary>
+            public const string ChargeCreated = "charge.created";
+            /// <summary>Valor da API: charge.paid.</summary>
+            public const string ChargePaid = "charge.paid";
+            /// <summary>Valor da API: charge.canceled.</summary>
+            public const string ChargeCanceled = "charge.canceled";
+            /// <summary>Valor da API: charge.failed.</summary>
+            public const string ChargeFailed = "charge.failed";
+            /// <summary>Valor da API: refund.requested.</summary>
+            public const string RefundRequested = "refund.requested";
+            /// <summary>Valor da API: refund.completed.</summary>
+            public const string RefundCompleted = "refund.completed";
+            /// <summary>Valor da API: refund.failed.</summary>
+            public const string RefundFailed = "refund.failed";
+            /// <summary>Valor da API: charge.updated.</summary>
+            public const string ChargeUpdated = "charge.updated";
+            /// <summary>Valor da API: charge.expired.</summary>
+            public const string ChargeExpired = "charge.expired";
+            /// <summary>Valor da API: withdrawal.requested.</summary>
+            public const string WithdrawalRequested = "withdrawal.requested";
+            /// <summary>Valor da API: withdrawal.completed.</summary>
+            public const string WithdrawalCompleted = "withdrawal.completed";
+            /// <summary>Valor da API: withdrawal.failed.</summary>
+            public const string WithdrawalFailed = "withdrawal.failed";
+            /// <summary>Valor da API: dispute.opened.</summary>
+            public const string DisputeOpened = "dispute.opened";
+            /// <summary>Valor da API: dispute.updated.</summary>
+            public const string DisputeUpdated = "dispute.updated";
+            /// <summary>Valor da API: dispute.closed.</summary>
+            public const string DisputeClosed = "dispute.closed";
+            /// <summary>Valor da API: dispute.funds_debited.</summary>
+            public const string DisputeFundsDebited = "dispute.funds_debited";
+            /// <summary>Valor da API: balance.hold.created.</summary>
+            public const string BalanceHoldCreated = "balance.hold.created";
+            /// <summary>Valor da API: balance.hold.released.</summary>
+            public const string BalanceHoldReleased = "balance.hold.released";
+            /// <summary>Valor da API: statement.created.</summary>
+            public const string StatementCreated = "statement.created";
+            /// <summary>Valor da API: ted.received.</summary>
+            public const string TedReceived = "ted.received";
+            /// <summary>Valor da API: pix_refund.received.</summary>
+            public const string PixRefundReceived = "pix_refund.received";
+            /// <summary>Valor da API: charge.payment_instructions_available.</summary>
+            public const string ChargePaymentInstructionsAvailable = "charge.payment_instructions_available";
+            /// <summary>Valor da API: charge.payment_instructions_failed.</summary>
+            public const string ChargePaymentInstructionsFailed = "charge.payment_instructions_failed";
+            /// <summary>Valor da API: boleto.compensated.</summary>
+            public const string BoletoCompensated = "boleto.compensated";
+            /// <summary>Valor da API: payment_link.created.</summary>
+            public const string PaymentLinkCreated = "payment_link.created";
+            /// <summary>Valor da API: payment_link.updated.</summary>
+            public const string PaymentLinkUpdated = "payment_link.updated";
+            /// <summary>Valor da API: refund.accepted.</summary>
+            public const string RefundAccepted = "refund.accepted";
+            /// <summary>Valor da API: account.restored.</summary>
+            public const string AccountRestored = "account.restored";
+            /// <summary>Valor da API: customer.created.</summary>
+            public const string CustomerCreated = "customer.created";
+            /// <summary>Valor da API: customer.updated.</summary>
+            public const string CustomerUpdated = "customer.updated";
+            /// <summary>Valor da API: customer.deleted.</summary>
+            public const string CustomerDeleted = "customer.deleted";
+            /// <summary>Valor da API: withdrawal.accepted.</summary>
+            public const string WithdrawalAccepted = "withdrawal.accepted";
+            /// <summary>Valor da API: charge.fully_refunded.</summary>
+            public const string ChargeFullyRefunded = "charge.fully_refunded";
+            /// <summary>Valor da API: charge.partially_refunded.</summary>
+            public const string ChargePartiallyRefunded = "charge.partially_refunded";
+            /// <summary>Valor da API: withdrawal.destination_changed.</summary>
+            public const string WithdrawalDestinationChanged = "withdrawal.destination_changed";
+            /// <summary>Valor da API: boleto.overpayment_received.</summary>
+            public const string BoletoOverpaymentReceived = "boleto.overpayment_received";
+            /// <summary>Valor da API: refund.reconciliation_required.</summary>
+            public const string RefundReconciliationRequired = "refund.reconciliation_required";
+            /// <summary>Valor da API: boleto.partial_settlement_detected.</summary>
+            public const string BoletoPartialSettlementDetected = "boleto.partial_settlement_detected";
+            /// <summary>Valor da API: withdrawal.automatic_settings_changed.</summary>
+            public const string WithdrawalAutomaticSettingsChanged = "withdrawal.automatic_settings_changed";
+        }
+
         /// <summary>WebhookCreatedDisabledReason</summary>
         public static class WebhookCreatedDisabledReason
         {
@@ -786,25 +1039,13 @@ namespace Raims
         {
             /// <summary>Valor da API: CNPJ.</summary>
             public const string CNPJ = "CNPJ";
-            /// <summary>Valor da API: EVP.</summary>
-            public const string EVP = "EVP";
-            /// <summary>Valor da API: PHONE.</summary>
-            public const string PHONE = "PHONE";
-            /// <summary>Valor da API: EMAIL.</summary>
-            public const string EMAIL = "EMAIL";
         }
 
         /// <summary>WithdrawalFailureReasonCode</summary>
         public static class WithdrawalFailureReasonCode
         {
-            /// <summary>Valor da API: INVALID_BANK_ACCOUNT.</summary>
-            public const string INVALIDBANKACCOUNT = "INVALID_BANK_ACCOUNT";
-            /// <summary>Valor da API: BANK_ACCOUNT_UNAVAILABLE.</summary>
-            public const string BANKACCOUNTUNAVAILABLE = "BANK_ACCOUNT_UNAVAILABLE";
-            /// <summary>Valor da API: BANK_UNSUPPORTED.</summary>
-            public const string BANKUNSUPPORTED = "BANK_UNSUPPORTED";
-            /// <summary>Valor da API: INVALID_ACCOUNT_TYPE.</summary>
-            public const string INVALIDACCOUNTTYPE = "INVALID_ACCOUNT_TYPE";
+            /// <summary>Valor da API: INVALID_PIX_DESTINATION.</summary>
+            public const string INVALIDPIXDESTINATION = "INVALID_PIX_DESTINATION";
             /// <summary>Valor da API: INSUFFICIENT_BALANCE.</summary>
             public const string INSUFFICIENTBALANCE = "INSUFFICIENT_BALANCE";
             /// <summary>Valor da API: BLOCKED_BALANCE.</summary>
@@ -836,12 +1077,6 @@ namespace Raims
         {
             /// <summary>Valor da API: CNPJ.</summary>
             public const string CNPJ = "CNPJ";
-            /// <summary>Valor da API: EVP.</summary>
-            public const string EVP = "EVP";
-            /// <summary>Valor da API: PHONE.</summary>
-            public const string PHONE = "PHONE";
-            /// <summary>Valor da API: EMAIL.</summary>
-            public const string EMAIL = "EMAIL";
         }
 
         /// <summary>WithdrawalStatus</summary>

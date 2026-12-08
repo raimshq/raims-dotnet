@@ -18,7 +18,7 @@ VERBS = {'get', 'post', 'put', 'patch', 'delete', 'head', 'options', 'trace'}
 SCHEMA_KEYS = {
     '$ref', 'type', 'format', 'properties', 'required', 'items',
     'additionalProperties', 'minimum', 'maximum', 'minLength', 'maxLength',
-    'minItems', 'maxItems', 'enum', 'const', 'anyOf', 'oneOf', 'allOf',
+    'minItems', 'maxItems', 'enum', 'const', 'anyOf', 'oneOf', 'allOf', 'not',
     'uniqueItems', 'minProperties', 'maxProperties', 'propertyNames', 'pattern',
     'nullable',
 }
@@ -170,22 +170,30 @@ class Generator:
             return schema
         branches = schema['anyOf']
         concrete = [item for item in branches if item.get('type') != 'null']
-        if len(branches) != 2 or len(concrete) != 1:
-            raise ValueError('Only a concrete schema combined with null can be represented.')
-        result = dict(self.normalize(concrete[0]), **{k: v for k, v in schema.items() if k != 'anyOf'})
-        result['nullable'] = True
+        nullable = len(branches) != len(concrete)
+        if len(concrete) == 1 and nullable:
+            projection = self.normalize(concrete[0])
+        elif len(concrete) > 1 and all(branch.get('type') == 'string' for branch in concrete):
+            # The individual constraints remain in the embedded validation schema.
+            projection = {'type': 'string'}
+        else:
+            raise ValueError('Only a nullable concrete schema or alternatives of strings can be represented.')
+        result = dict(projection, **{k: v for k, v in schema.items() if k != 'anyOf'})
+        if nullable:
+            result['nullable'] = True
         return result
 
-    def validate_schemas(self, node):
+    def validate_schemas(self, node, projection=True):
         if isinstance(node, dict):
-            self.normalize(node)
+            if projection:
+                self.normalize(node)
             if '$ref' in node:
                 self.resolve(node)
-            for value in node.values():
-                self.validate_schemas(value)
+            for key, value in node.items():
+                self.validate_schemas(value, projection and key != 'not')
         elif isinstance(node, list):
             for value in node:
-                self.validate_schemas(value)
+                self.validate_schemas(value, projection)
 
     def nullable(self, schema):
         schema = self.normalize(schema)

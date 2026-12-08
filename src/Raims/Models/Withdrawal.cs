@@ -43,11 +43,6 @@ namespace Raims
         [JsonPropertyName("failure_reason")]
         public WithdrawalFailureReason? FailureReason { get; internal set; }
 
-        /// <summary>Conta de destino registrada em um saque bancário, ou null quando não se aplica. O número da conta é apresentado parcialmente.</summary>
-        [JsonInclude]
-        [JsonPropertyName("bank_account")]
-        public WithdrawalBankAccount? BankAccount { get; internal set; }
-
         /// <summary>Destino Pix registrado para o saque, ou null quando não há dados disponíveis. A chave é apresentada parcialmente.</summary>
         [JsonInclude]
         [JsonPropertyName("pix_destination")]
