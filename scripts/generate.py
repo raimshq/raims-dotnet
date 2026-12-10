@@ -99,6 +99,52 @@ def markdown(value):
     return ''.join(result).replace('|', '\\|')
 
 
+def webhook_metadata_schemas(spec):
+    """Keep these published webhook schemas intact when HTTP clients never use them."""
+    known = {
+        "ChargePaidWebhookEvent",
+        "DisputeOpenedWebhookEvent",
+        "DisputeUpdatedWebhookEvent",
+        "DisputeClosedWebhookEvent",
+        "StatementCreatedWebhookEvent",
+        "BoletoCompensatedWebhookEvent",
+        "ChargeFullyRefundedWebhookEvent",
+        "ChargePartiallyRefundedWebhookEvent",
+        "BoletoPartialSettlementDetectedWebhookEvent",
+        "WithdrawalAutomaticSettingsChangedWebhookEvent",
+    }
+
+    def referenced_schemas(root):
+        seen = set()
+        pending = [root]
+        while pending:
+            value = pending.pop()
+            if isinstance(value, list):
+                pending.extend(value)
+            elif isinstance(value, dict):
+                reference = value.get("$ref")
+                if reference is not None and (not isinstance(reference, str) or not reference.startswith("#/")):
+                    raise ValueError("Only local OpenAPI references are supported.")
+                if reference is not None and reference not in seen:
+                    seen.add(reference)
+                    target = spec
+                    for segment in reference[2:].split("/"):
+                        target = target[segment.replace("~1", "/").replace("~0", "~")]
+                    pending.append(target)
+                pending.extend(value.values())
+        prefix = "#/components/schemas/"
+        return {
+            reference[len(prefix):].split("/", 1)[0]
+            for reference in seen
+            if reference.startswith(prefix)
+        }
+
+    used_by_http = known & referenced_schemas(spec["paths"])
+    if used_by_http:
+        raise ValueError("Webhook predicates require HTTP schema support: " + ", ".join(sorted(used_by_http)))
+    return known & referenced_schemas(spec.get("webhooks", {}))
+
+
 class Generator:
     def __init__(self):
         source = json.loads((ROOT / 'contracts/source.json').read_text(encoding='utf-8-sig'))
@@ -108,6 +154,7 @@ class Generator:
         self.source = source
         self.spec = json.loads(raw)
         self.schemas = self.spec['components']['schemas']
+        self.webhook_metadata = webhook_metadata_schemas(self.spec)
         self.services = json.loads((ROOT / 'contracts/service-map.json').read_text(encoding='utf-8-sig'))
         reference = json.loads((ROOT / 'docs/reference.en.json').read_text(encoding='utf-8'))
         if not isinstance(reference, dict) or reference.get('locale') != 'en' or not isinstance(reference.get('translations'), dict):
@@ -142,7 +189,7 @@ class Generator:
             raise ValueError('The service map must cover every operation exactly once.')
         if len(mapped) != source['operations']:
             raise ValueError('The operation count does not match contracts/source.json.')
-        self.validate_schemas(self.schemas)
+        self.validate_schemas({name: schema for name, schema in self.schemas.items() if name not in self.webhook_metadata})
         for name, schema in self.schemas.items():
             if name.endswith('ListPage'):
                 self.validate_pagination(name, schema)
@@ -556,7 +603,7 @@ class Generator:
             constants += '    }\n\n'
         constants += '}\n'
         self.add('src/Raims/Generated/EnumValues.cs', self.source_file(constants))
-        self.add('src/Raims/Generated/contract.json', json.dumps({'operations': metadata, 'schemas': {k: self.clean_schema(v) for k, v in self.schemas.items()}}, ensure_ascii=False, sort_keys=True, indent=2) + '\n')
+        self.add('src/Raims/Generated/contract.json', json.dumps({'operations': metadata, 'schemas': {k: v if k in self.webhook_metadata else self.clean_schema(v) for k, v in self.schemas.items()}}, ensure_ascii=False, sort_keys=True, indent=2) + '\n')
         self.add('src/Raims/Generated/symbols.json', json.dumps(operation_symbols, sort_keys=True, indent=2) + '\n')
         self.add('docs/reference.md', '\n'.join(docs))
 
