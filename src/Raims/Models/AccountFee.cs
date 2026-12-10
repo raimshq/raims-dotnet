@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace Raims
 {
-    /// <summary>Componentes da tarifa vigente. As parcelas percentual e fixa podem estar presentes na mesma condição comercial.</summary>
+    /// <summary>Componentes da tarifa vigente. As parcelas percentual e fixa podem coexistir. Quando as duas são zero ou null, o plano é isento da taxa de processamento e os limites retornam null.</summary>
     public sealed class AccountFee : RaimsEntity
     {
         /// <summary>Percentual da tarifa. Por exemplo, 0.8 representa 0,8%. Retorna null quando não houver parcela percentual informada.</summary>
@@ -23,12 +23,12 @@ namespace Raims
         [JsonPropertyName("fixed_fee_cents")]
         public long? FixedFeeCents { get; internal set; }
 
-        /// <summary>Valor mínimo da tarifa, em centavos de real, ou null quando não houver mínimo informado.</summary>
+        /// <summary>Valor mínimo da tarifa, em centavos de real. Retorna null quando o mínimo está ausente ou quando o plano é isento.</summary>
         [JsonInclude]
         [JsonPropertyName("minimum_fee_cents")]
         public long? MinimumFeeCents { get; internal set; }
 
-        /// <summary>Valor máximo da tarifa, em centavos de real, ou null quando não houver máximo informado.</summary>
+        /// <summary>Valor máximo da tarifa, em centavos de real. Retorna null quando o máximo está ausente ou quando o plano é isento.</summary>
         [JsonInclude]
         [JsonPropertyName("maximum_fee_cents")]
         public long? MaximumFeeCents { get; internal set; }
