@@ -145,6 +145,29 @@ def webhook_metadata_schemas(spec):
     return known & referenced_schemas(spec.get("webhooks", {}))
 
 
+def has_presence_guards(schema):
+    """Recognize conjunctions of mutually exclusive pairs of declared object fields."""
+    clauses = schema["allOf"]
+    properties = schema.get("properties")
+    if schema.get("type") != "object" or not isinstance(properties, dict):
+        return False
+    if not isinstance(clauses, list) or not clauses:
+        return False
+    for clause in clauses:
+        if not isinstance(clause, dict) or set(clause) != {"not"}:
+            return False
+        exclusion = clause["not"]
+        if not isinstance(exclusion, dict) or set(exclusion) != {"required"}:
+            return False
+        fields = exclusion["required"]
+        if not isinstance(fields, list) or len(fields) != 2:
+            return False
+        left, right = fields
+        if left == right or any(not isinstance(field, str) or field not in properties for field in fields):
+            return False
+    return True
+
+
 class Generator:
     def __init__(self):
         source = json.loads((ROOT / 'contracts/source.json').read_text(encoding='utf-8-sig'))
@@ -211,7 +234,7 @@ class Generator:
                 raise ValueError('Only patterned string alternatives can be represented.')
             # All alternatives share the same CLR type. The pinned contract retains the patterns.
             return {'type': 'string'}
-        if 'allOf' in schema:
+        if 'allOf' in schema and not has_presence_guards(schema):
             raise ValueError('Unsupported composition: add explicit support before updating the contract.')
         if 'anyOf' not in schema:
             return schema

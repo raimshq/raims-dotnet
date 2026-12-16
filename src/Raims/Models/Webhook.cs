@@ -38,7 +38,7 @@ namespace Raims
         [JsonPropertyName("is_active")]
         public bool IsActive { get; internal set; }
 
-        /// <summary>Motivo da desativação: manual para uma ação do cliente; continuous_failure pode aparecer em cadastros desativados anteriormente por falhas. Retorna null quando o webhook está ativo.</summary>
+        /// <summary>Motivo da desativação do webhook. <c>manual</c> indica uma ação do cliente. <c>continuous_failure</c> indica que a Raims desativou o webhook automaticamente após falhas contínuas de entrega. O valor é <c>null</c> quando o webhook está ativo.</summary>
         [JsonInclude]
         [JsonPropertyName("disabled_reason")]
         public string? DisabledReason { get; internal set; }

@@ -2014,6 +2014,13 @@
               "const": "charge",
               "type": "string"
             },
+            "order_reference": {
+              "description": "Referência do pedido informada em metadata.webhook_order_reference.",
+              "maxLength": 120,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "type": "string"
+            },
             "payment_method": {
               "enum": [
                 "pix",
@@ -2112,6 +2119,12 @@
             },
             "object": {
               "const": "charge",
+              "type": "string"
+            },
+            "order_reference": {
+              "maxLength": 120,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
               "type": "string"
             },
             "payment_method": {
@@ -2223,6 +2236,13 @@
               "format": "int64",
               "minimum": 1,
               "type": "integer"
+            },
+            "order_reference": {
+              "description": "Referência do pedido informada em metadata.webhook_order_reference.",
+              "maxLength": 120,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "type": "string"
             },
             "payment_method": {
               "enum": [
@@ -2564,6 +2584,12 @@
               "const": "charge",
               "type": "string"
             },
+            "order_reference": {
+              "maxLength": 120,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "type": "string"
+            },
             "payment_method": {
               "enum": [
                 "pix",
@@ -2763,6 +2789,12 @@
               "const": "charge",
               "type": "string"
             },
+            "order_reference": {
+              "maxLength": 120,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "type": "string"
+            },
             "payment_link_id": {
               "pattern": "^pl_[A-Za-z0-9]+$",
               "type": "string"
@@ -2857,6 +2889,12 @@
               "const": "charge",
               "type": "string"
             },
+            "order_reference": {
+              "maxLength": 120,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "type": "string"
+            },
             "payment_method": {
               "enum": [
                 "pix",
@@ -2936,6 +2974,12 @@
             },
             "object": {
               "const": "charge",
+              "type": "string"
+            },
+            "order_reference": {
+              "maxLength": 120,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
               "type": "string"
             },
             "payment_method": {
@@ -3126,6 +3170,13 @@
             },
             "object": {
               "const": "charge",
+              "type": "string"
+            },
+            "order_reference": {
+              "description": "Referência do pedido informada em metadata.webhook_order_reference.",
+              "maxLength": 120,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
               "type": "string"
             },
             "payment_method": {
@@ -3581,6 +3632,13 @@
               "const": "charge",
               "type": "string"
             },
+            "order_reference": {
+              "description": "Referência do pedido informada em metadata.webhook_order_reference.",
+              "maxLength": 120,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "type": "string"
+            },
             "paid_amount_cents": {
               "format": "int64",
               "minimum": 1,
@@ -3780,6 +3838,13 @@
             },
             "object": {
               "const": "charge",
+              "type": "string"
+            },
+            "order_reference": {
+              "description": "Referência do pedido informada em metadata.webhook_order_reference.",
+              "maxLength": 120,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
               "type": "string"
             },
             "payment_method": {
@@ -3995,6 +4060,12 @@
               "const": "charge",
               "type": "string"
             },
+            "order_reference": {
+              "maxLength": 120,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "type": "string"
+            },
             "payment_link_id": {
               "pattern": "^pl_[A-Za-z0-9]+$",
               "type": "string"
@@ -4070,6 +4141,12 @@
             },
             "object": {
               "const": "charge",
+              "type": "string"
+            },
+            "order_reference": {
+              "maxLength": 120,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
               "type": "string"
             },
             "payment_link_id": {
@@ -4424,6 +4501,16 @@
           "type": "string"
         },
         "data": {
+          "allOf": [
+            {
+              "not": {
+                "required": [
+                  "order_reference",
+                  "order_reference_cleared"
+                ]
+              }
+            }
+          ],
           "not": {
             "required": [
               "integration_reference",
@@ -4467,6 +4554,16 @@
             "object": {
               "const": "charge",
               "type": "string"
+            },
+            "order_reference": {
+              "maxLength": 120,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "type": "string"
+            },
+            "order_reference_cleared": {
+              "const": true,
+              "type": "boolean"
             },
             "payment_method": {
               "enum": [
@@ -4744,6 +4841,17 @@
             ]
           },
           "maxProperties": 32,
+          "properties": {
+            "webhook_order_reference": {
+              "maxLength": 120,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
           "propertyNames": {
             "maxLength": 40,
             "minLength": 1,
@@ -6058,6 +6166,12 @@
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
               "type": "string"
             },
+            "charge_order_reference": {
+              "maxLength": 120,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "type": "string"
+            },
             "currency": {
               "const": "BRL",
               "type": "string"
@@ -6672,6 +6786,47 @@
       "required": [
         "url",
         "expires_at"
+      ],
+      "type": "object"
+    },
+    "ForbiddenError": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "pattern": "^[A-Z][A-Z0-9_]*$",
+          "type": "string"
+        },
+        "details": {
+          "items": {
+            "$ref": "#/components/schemas/FieldError"
+          },
+          "type": "array"
+        },
+        "message": {
+          "type": "string"
+        },
+        "missing_permissions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object"
+    },
+    "ForbiddenErrorResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "$ref": "#/components/schemas/ForbiddenError"
+        }
+      },
+      "required": [
+        "error"
       ],
       "type": "object"
     },
@@ -7437,6 +7592,12 @@
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
               "type": "string"
             },
+            "charge_order_reference": {
+              "maxLength": 120,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "type": "string"
+            },
             "currency": {
               "const": "BRL",
               "type": "string"
@@ -7545,6 +7706,12 @@
             "charge_integration_reference": {
               "format": "uuid",
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            "charge_order_reference": {
+              "maxLength": 120,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
               "type": "string"
             },
             "currency": {
@@ -7697,6 +7864,12 @@
             "charge_integration_reference": {
               "format": "uuid",
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            "charge_order_reference": {
+              "maxLength": 120,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
               "type": "string"
             },
             "currency": {
@@ -7865,6 +8038,12 @@
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
               "type": "string"
             },
+            "charge_order_reference": {
+              "maxLength": 120,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "type": "string"
+            },
             "currency": {
               "const": "BRL",
               "type": "string"
@@ -7944,6 +8123,12 @@
             "charge_integration_reference": {
               "format": "uuid",
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            "charge_order_reference": {
+              "maxLength": 120,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
               "type": "string"
             },
             "currency": {
@@ -8896,6 +9081,17 @@
             ]
           },
           "maxProperties": 32,
+          "properties": {
+            "webhook_order_reference": {
+              "maxLength": 120,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
           "propertyNames": {
             "maxLength": 40,
             "minLength": 1,
