@@ -100,7 +100,7 @@ namespace Raims
             set => Set("external_reference", value);
         }
 
-        /// <summary>Dados de integração associados à cobrança, em pares de chave e texto. Chaves diferenciam maiúsculas de minúsculas. Omitir, enviar null ou {} cria a cobrança sem esses dados; pares com valor null não são incluídos. Texto vazio é um valor válido.</summary>
+        /// <summary>Dados de integração da cobrança, em pares de chave e texto. Chaves diferenciam maiúsculas de minúsculas. Omitir ou enviar null ou {} cria a cobrança sem esses dados. Pares com valor null são omitidos. A chave webhook_order_reference segue um formato próprio.</summary>
         public Optional<Dictionary<string, string?>?> Metadata
         {
             get => Get<Dictionary<string, string?>?>("metadata");

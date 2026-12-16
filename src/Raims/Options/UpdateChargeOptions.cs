@@ -37,7 +37,7 @@ namespace Raims
             set => Set("external_reference", value);
         }
 
-        /// <summary>Dados de integração associados ao recurso. Informe pares de chave e texto. Chaves diferenciam maiúsculas de minúsculas. Omitir ou enviar {} preserva os dados; null remove todos os pares, e null em uma chave remove somente essa chave. Texto vazio é um valor válido.</summary>
+        /// <summary>Dados de integração da cobrança. Chaves diferenciam maiúsculas de minúsculas. Omitir ou enviar {} preserva os dados. Envie null no mapa para remover todos os pares ou null em uma chave para remover só essa chave. A chave webhook_order_reference segue um formato próprio.</summary>
         public Optional<Dictionary<string, string?>?> Metadata
         {
             get => Get<Dictionary<string, string?>?>("metadata");
