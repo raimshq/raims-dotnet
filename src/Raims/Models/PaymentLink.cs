@@ -18,12 +18,12 @@ namespace Raims
         [JsonPropertyName("id")]
         public string Id { get; internal set; } = default!;
 
-        /// <summary>Identificador da cobrança vinculada. Consulte a cobrança para obter seus dados financeiros.</summary>
+        /// <summary>Identificador da cobrança. Retorna null enquanto o link aguarda o pagador.</summary>
         [JsonInclude]
         [JsonPropertyName("charge_id")]
-        public string ChargeId { get; internal set; } = default!;
+        public string? ChargeId { get; internal set; }
 
-        /// <summary>URL do checkout dessa cobrança. Repetir a criação reutiliza o mesmo link.</summary>
+        /// <summary>URL do checkout hospedado. Permanece a mesma após a criação da cobrança.</summary>
         [JsonInclude]
         [JsonPropertyName("url")]
         public string Url { get; internal set; } = default!;

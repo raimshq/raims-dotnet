@@ -109,7 +109,6 @@
       "path": "/v1/payment_links",
       "query": {},
       "responses": {
-        "200": "PaymentLink",
         "201": "PaymentLink"
       }
     },
@@ -5120,6 +5119,12 @@
     "CreatePaymentLinkRequest": {
       "additionalProperties": false,
       "properties": {
+        "amount_cents": {
+          "format": "int64",
+          "maximum": 999999999999,
+          "minimum": 100,
+          "type": "integer"
+        },
         "cancel_redirect_url": {
           "anyOf": [
             {
@@ -5140,10 +5145,23 @@
             "null"
           ]
         },
-        "charge_id": {
-          "maxLength": 100,
-          "pattern": "^ch_[A-Za-z0-9]+$",
-          "type": "string"
+        "description": {
+          "maxLength": 512,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "due_date": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "external_reference": {
+          "maxLength": 120,
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "payment_method_types": {
           "items": {
@@ -5180,10 +5198,17 @@
             "string",
             "null"
           ]
+        },
+        "title": {
+          "maxLength": 512,
+          "minLength": 1,
+          "type": "string"
         }
       },
       "required": [
-        "charge_id"
+        "amount_cents",
+        "due_date",
+        "title"
       ],
       "type": "object"
     },
@@ -6856,7 +6881,10 @@
         },
         "charge_id": {
           "pattern": "^ch_[A-Za-z0-9]+$",
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "created_at": {
           "format": "int64",
@@ -7007,7 +7035,10 @@
         },
         "charge_id": {
           "pattern": "^ch_[A-Za-z0-9]+$",
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "created_at": {
           "format": "int64",

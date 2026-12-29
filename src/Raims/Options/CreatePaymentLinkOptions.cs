@@ -10,34 +10,62 @@ using System.Threading.Tasks;
 
 namespace Raims
 {
-    /// <summary>Criar ou recuperar um link de pagamento.</summary>
+    /// <summary>Criar link de pagamento.</summary>
     /// <remarks>
-    /// <para>Cria o link de uma cobrança existente ou retorna o mesmo link quando ele já existe. Informe charge_id. Um link novo começa ativo; reutilizar um link pausado preserva a pausa. Título, valor, vencimento e cliente vêm da cobrança. Esta requisição não cria outra cobrança, não emite pagamentos e não solicita e-mail.</para>
+    /// <para>Cria um checkout com valor e prazo fixos. O pagador informa seus dados no checkout. Cliente e cobrança só são associados após a confirmação. Use a mesma chave de idempotência para repetir a criação.</para>
     /// </remarks>
     public sealed class CreatePaymentLinkOptions : BaseOptions
     {
-        /// <summary>Identificador da cobrança existente. O link utiliza o cliente, o valor e o vencimento dessa cobrança.</summary>
-        public Optional<string> ChargeId
+        /// <summary>Valor da compra em centavos de real.</summary>
+        public Optional<long> AmountCents
         {
-            get => Get<string>("charge_id");
-            set => Set("charge_id", value);
+            get => Get<long>("amount_cents");
+            set => Set("amount_cents", value);
         }
 
-        /// <summary>URL HTTPS de retorno após o pagamento confirmado. Omitir, enviar null ou texto vazio preserva a URL existente.</summary>
+        /// <summary>Validade do link em segundos Unix UTC.</summary>
+        public Optional<long> DueDate
+        {
+            get => Get<long>("due_date");
+            set => Set("due_date", value);
+        }
+
+        /// <summary>Título mostrado no checkout.</summary>
+        public Optional<string> Title
+        {
+            get => Get<string>("title");
+            set => Set("title", value);
+        }
+
+        /// <summary>Descrição opcional da compra.</summary>
+        public Optional<string?> Description
+        {
+            get => Get<string?>("description");
+            set => Set("description", value);
+        }
+
+        /// <summary>Identificador da compra no seu sistema, gravado na cobrança quando o pagador confirma.</summary>
+        public Optional<string?> ExternalReference
+        {
+            get => Get<string?>("external_reference");
+            set => Set("external_reference", value);
+        }
+
+        /// <summary>URL de retorno após pagamento confirmado.</summary>
         public Optional<string?> SuccessRedirectUrl
         {
             get => Get<string?>("success_redirect_url");
             set => Set("success_redirect_url", value);
         }
 
-        /// <summary>URL HTTPS para voltar ao seu site. Esse retorno não cancela a cobrança. Omitir, enviar null ou texto vazio preserva a URL existente.</summary>
+        /// <summary>URL para voltar ao site. Voltar ao site preserva o link e a cobrança.</summary>
         public Optional<string?> CancelRedirectUrl
         {
             get => Get<string?>("cancel_redirect_url");
             set => Set("cancel_redirect_url", value);
         }
 
-        /// <summary>Meios permitidos no link. Omitir preserva a configuração; null remove a configuração própria. Uma lista limita os meios do checkout e não amplia os permitidos pela cobrança.</summary>
+        /// <summary>Meios aceitos no checkout. O padrão é Pix.</summary>
         public Optional<List<long>?> PaymentMethodTypes
         {
             get => Get<List<long>?>("payment_method_types");
