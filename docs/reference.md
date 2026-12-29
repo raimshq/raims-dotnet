@@ -616,22 +616,26 @@ Path arguments: `id`.
 
 `POST /v1/payment_links`
 
-Create or retrieve a payment link.
+Create a payment link.
 
-Create the link for an existing charge or return the same link when it already exists. Supply charge_id. A new link starts active; reusing a paused link preserves the pause. Title, amount, due date, and customer come from the charge. This request does not create another charge, issue payments, or request email.
+Creates a checkout with a fixed amount and due date. The payer provides their details at checkout. The customer and charge are linked after confirmation. Reuse the same idempotency key to retry the creation.
 
 - Operation: `CreatePaymentLink`.
-- Return type: `PaymentLink`; HTTP `200`, `201`.
+- Return type: `PaymentLink`; HTTP `201`.
 - Idempotency: accepts `RequestOptions.IdempotencyKey`.
 
 Options: `CreatePaymentLinkOptions` (JSON).
 
 | C# property | HTTP field | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| `ChargeId` | `charge_id` | `Optional<string>` | Yes | Identifier of the existing charge. The link uses that charge's customer, amount, and due date. |
-| `SuccessRedirectUrl` | `success_redirect_url` | `Optional<string?>` | No | HTTPS return URL after confirmed payment. Omission, null, or empty text preserves the existing URL. |
-| `CancelRedirectUrl` | `cancel_redirect_url` | `Optional<string?>` | No | HTTPS URL for returning to your website. Returning does not cancel the charge. Omission, null, or empty text preserves the existing URL. |
-| `PaymentMethodTypes` | `payment_method_types` | `Optional<List<long>?>` | No | Allowed methods for the link. Omission preserves the configuration; null removes the custom configuration. A list restricts checkout methods and cannot expand the methods allowed by the charge. |
+| `AmountCents` | `amount_cents` | `Optional<long>` | Yes | Purchase amount in Brazilian centavos. |
+| `DueDate` | `due_date` | `Optional<long>` | Yes | Link expiration as a Unix timestamp in UTC seconds. |
+| `Title` | `title` | `Optional<string>` | Yes | Title displayed at checkout. |
+| `Description` | `description` | `Optional<string?>` | No | Optional purchase description. |
+| `ExternalReference` | `external_reference` | `Optional<string?>` | No | Purchase identifier in your system, saved on the charge when the payer confirms. |
+| `SuccessRedirectUrl` | `success_redirect_url` | `Optional<string?>` | No | Return URL after payment is confirmed. |
+| `CancelRedirectUrl` | `cancel_redirect_url` | `Optional<string?>` | No | URL to return to the site. Returning to the site preserves the link and charge. |
+| `PaymentMethodTypes` | `payment_method_types` | `Optional<List<long>?>` | No | Payment methods accepted at checkout. Defaults to Pix. |
 
 Omitting a property keeps it absent. To send JSON `null`,
 assign `new Optional<T>(null)` to an option whose type `T` allows null.
@@ -642,7 +646,7 @@ assign `new Optional<T>(null)` to an option whose type `T` allows null.
 
 List payment links.
 
-Lists links in the authenticated company and environment, in descending order of their linked charges. Use charge_id to find a charge's link and page.next_after to continue.
+Lists links for the authenticated company and environment, newest first. Includes links awaiting the payer. Use charge_id to filter by associated charge.
 
 - Operation: `ListPaymentLinks`.
 - Return type: `PaymentLinkListResponse`; HTTP `200`.

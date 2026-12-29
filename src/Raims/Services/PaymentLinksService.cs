@@ -15,30 +15,30 @@ namespace Raims
     {
         internal PaymentLinksService(ApiRequestor requestor) : base(requestor) { }
 
-        /// <summary>Criar ou recuperar um link de pagamento</summary>
+        /// <summary>Criar link de pagamento</summary>
         /// <remarks>
-        /// <para>Cria o link de uma cobrança existente ou retorna o mesmo link quando ele já existe. Informe charge_id. Um link novo começa ativo; reutilizar um link pausado preserva a pausa. Título, valor, vencimento e cliente vêm da cobrança. Esta requisição não cria outra cobrança, não emite pagamentos e não solicita e-mail.</para>
+        /// <para>Cria um checkout com valor e prazo fixos. O pagador informa seus dados no checkout. Cliente e cobrança só são associados após a confirmação. Use a mesma chave de idempotência para repetir a criação.</para>
         /// </remarks>
         public PaymentLink Create(CreatePaymentLinkOptions options, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)
             => CreateAsync(options, requestOptions, cancellationToken).ConfigureAwait(false).GetAwaiter().GetResult();
 
-        /// <summary>Criar ou recuperar um link de pagamento</summary>
+        /// <summary>Criar link de pagamento</summary>
         /// <remarks>
-        /// <para>Cria o link de uma cobrança existente ou retorna o mesmo link quando ele já existe. Informe charge_id. Um link novo começa ativo; reutilizar um link pausado preserva a pausa. Título, valor, vencimento e cliente vêm da cobrança. Esta requisição não cria outra cobrança, não emite pagamentos e não solicita e-mail.</para>
+        /// <para>Cria um checkout com valor e prazo fixos. O pagador informa seus dados no checkout. Cliente e cobrança só são associados após a confirmação. Use a mesma chave de idempotência para repetir a criação.</para>
         /// </remarks>
         public Task<PaymentLink> CreateAsync(CreatePaymentLinkOptions options, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)
             => RequestAsync<PaymentLink>("CreatePaymentLink", null, options, requestOptions, cancellationToken);
 
         /// <summary>Listar links de pagamento</summary>
         /// <remarks>
-        /// <para>Lista os links da empresa e do ambiente autenticado, pela ordem decrescente das cobranças vinculadas. Use charge_id para localizar o link de uma cobrança e page.next_after para continuar.</para>
+        /// <para>Lista os links da empresa e do ambiente autenticado, do mais recente ao mais antigo. Inclui links aguardando o pagador. Use charge_id para filtrar pela cobrança vinculada.</para>
         /// </remarks>
         public PaymentLinkListResponse List(ListPaymentLinksOptions? options = null, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)
             => ListAsync(options, requestOptions, cancellationToken).ConfigureAwait(false).GetAwaiter().GetResult();
 
         /// <summary>Listar links de pagamento</summary>
         /// <remarks>
-        /// <para>Lista os links da empresa e do ambiente autenticado, pela ordem decrescente das cobranças vinculadas. Use charge_id para localizar o link de uma cobrança e page.next_after para continuar.</para>
+        /// <para>Lista os links da empresa e do ambiente autenticado, do mais recente ao mais antigo. Inclui links aguardando o pagador. Use charge_id para filtrar pela cobrança vinculada.</para>
         /// </remarks>
         public Task<PaymentLinkListResponse> ListAsync(ListPaymentLinksOptions? options = null, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)
             => RequestAsync<PaymentLinkListResponse>("ListPaymentLinks", null, options, requestOptions, cancellationToken);
