@@ -188,6 +188,13 @@
     "response": "BalanceForecast",
     "service": "BalancesService"
   },
+  "GetBoletoLimits": {
+    "member": "Charges",
+    "method": "GetBoletoLimits",
+    "options": null,
+    "response": "BoletoLimits",
+    "service": "ChargesService"
+  },
   "GetCharge": {
     "member": "Charges",
     "method": "Get",

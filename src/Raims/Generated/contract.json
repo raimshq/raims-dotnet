@@ -312,6 +312,17 @@
         "200": "BalanceForecast"
       }
     },
+    "GetBoletoLimits": {
+      "body": null,
+      "bodyRequired": false,
+      "idempotency": false,
+      "method": "GET",
+      "path": "/v1/charges/boleto/limits",
+      "query": {},
+      "responses": {
+        "200": "BoletoLimits"
+      }
+    },
     "GetCharge": {
       "body": null,
       "bodyRequired": false,
@@ -2065,6 +2076,64 @@
         "created_at",
         "environment",
         "data"
+      ],
+      "type": "object"
+    },
+    "BoletoLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "limits": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/BoletoMonthLimits"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "limits"
+      ],
+      "type": "object"
+    },
+    "BoletoMonthLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "consumed": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "month": {
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+          "type": "string"
+        },
+        "monthly_limit": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "period_ends_at": {
+          "format": "int64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "remaining": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "reserved": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "month",
+        "monthly_limit",
+        "reserved",
+        "consumed",
+        "remaining",
+        "period_ends_at"
       ],
       "type": "object"
     },
