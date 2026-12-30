@@ -127,6 +127,20 @@ namespace Raims
         public Task<FinancialDocument> GetBoletoAsync(string id, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)
             => RequestAsync<FinancialDocument>("GetChargeBoleto", new Dictionary<string, string> { { "id", id } }, null, requestOptions, cancellationToken);
 
+        /// <summary>Consultar cota mensal de boleto</summary>
+        /// <remarks>
+        /// <para>Consulte a cota de emissão da empresa autenticada. Em Produção, a competência acompanha o mês civil de São Paulo. A consulta não reserva uma vaga. No Sandbox, limits é null.</para>
+        /// </remarks>
+        public BoletoLimits GetBoletoLimits(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)
+            => GetBoletoLimitsAsync(requestOptions, cancellationToken).ConfigureAwait(false).GetAwaiter().GetResult();
+
+        /// <summary>Consultar cota mensal de boleto</summary>
+        /// <remarks>
+        /// <para>Consulte a cota de emissão da empresa autenticada. Em Produção, a competência acompanha o mês civil de São Paulo. A consulta não reserva uma vaga. No Sandbox, limits é null.</para>
+        /// </remarks>
+        public Task<BoletoLimits> GetBoletoLimitsAsync(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)
+            => RequestAsync<BoletoLimits>("GetBoletoLimits", null, null, requestOptions, cancellationToken);
+
         /// <summary>Solicitar estorno</summary>
         /// <remarks>
         /// <para>Solicita a devolução integral ou parcial de um pagamento Pix recebido. Em Produção, o valor retorna à conta de origem e uma solicitação aceita ainda precisa de confirmação. No Sandbox, a simulação conclui na própria requisição, sem movimentar dinheiro real.</para>
